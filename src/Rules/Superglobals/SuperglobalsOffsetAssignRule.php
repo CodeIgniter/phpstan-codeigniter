@@ -60,11 +60,13 @@ final class SuperglobalsOffsetAssignRule implements Rule
             return [];
         }
 
-        if ($dimFetch->dim === null) {
+        $dim = $dimFetch->dim;
+
+        if ($dim === null) {
             return [];
         }
 
-        $dimType = $scope->getType($dimFetch->dim);
+        $dimType = $scope->getType($dim);
 
         if ($dimType->isString()->no()) {
             return [];
@@ -79,7 +81,7 @@ final class SuperglobalsOffsetAssignRule implements Rule
         if (count($dimType->getConstantStrings()) === 1) {
             $value = $dimType->describe(VerbosityLevel::precise());
         } else {
-            $value = $this->exprPrinter->printExpr($dimFetch->dim);
+            $value = $this->exprPrinter->printExpr($dim);
         }
 
         $expr = $scope->getType($node->expr)->describe(VerbosityLevel::precise());
@@ -95,7 +97,7 @@ final class SuperglobalsOffsetAssignRule implements Rule
                     ),
                     new Node\Identifier($methodSetter),
                     [
-                        new Node\Arg($dimFetch->dim),
+                        new Node\Arg($dim),
                         new Node\Arg($node->expr),
                     ],
                 ))
