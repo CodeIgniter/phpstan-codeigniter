@@ -18,6 +18,7 @@ use CodeIgniter\PHPStan\Tests\AdditionalConfigFilesProvider;
 use PHPStan\Analyser\DependencyTracker;
 use PHPStan\Analyser\Scope;
 use PHPStan\Testing\PHPStanTestCase;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
@@ -42,14 +43,13 @@ final class ResultCacheDependencyTrackerTest extends PHPStanTestCase
         self::assertContains(realpath(__DIR__ . '/../Fixtures') . '/Language', $directories);
     }
 
+    #[DoesNotPerformAssertions]
     public function testIgnoresAScopeThatCannotTrackDependencies(): void
     {
         $tracker = self::getContainer()->getByType(ResultCacheDependencyTracker::class);
 
         $tracker->trackSchema(self::createStub(Scope::class));
         $tracker->trackLanguage(self::createStub(Scope::class));
-
-        $this->expectNotToPerformAssertions();
     }
 
     /**
